@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青城山 - 茶宿共生，生活美学聚落</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tea-green': '#D4E6DC',
+                        'tea-dark': '#2C5F2D',
+                        'tea-medium': '#97A97C',
+                        'wood-light': '#E9E2D0',
+                        'wood-dark': '#97724F',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                    height: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+        }
+        
+        .hero-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .carousel {
+            scroll-snap-type: x mandatory;
+        }
+        
+        .carousel-item {
+            scroll-snap-align: start;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background-color: #97A97C;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 0;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background-color: #2C5F2D;
+            border: 2px solid #fff;
+        }
+    </style>
+</head>
+<body class="bg-wood-light text-gray-800">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f4ae15b4dd6d4a8baecca33df5ddf3c1~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=2026022809385607ACD0FE733B0B8CBB4C&rrcfp=f06b921b&x-expires=1774834784&x-signature=MV5lnkjOcNuVe5Vf46mSYL3yc0U%3D" alt="Logo" class="h-10">
+                <span class="text-white text-xl font-serif font-bold text-shadow">茶宿共生</span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-white hover:text-tea-green transition-colors font-medium text-shadow">项目简介</a>
+                <a href="#features" class="text-white hover:text-tea-green transition-colors font-medium text-shadow">核心特色</a>
+                <a href="#experience" class="text-white hover:text-tea-green transition-colors font-medium text-shadow">深度体验</a>
+                <a href="#creative" class="text-white hover:text-tea-green transition-colors font-medium text-shadow">文创开发</a>
+                <a href="#benefits" class="text-white hover:text-tea-green transition-colors font-medium text-shadow">经济价值</a>
+                <a href="#contact" class="bg-tea-dark text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">预约体验</a>
+            </div>
+            
+            <!-- Mobile Navigation Toggle -->
+            <button id="mobile-menu-button" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-tea-dark bg-opacity-95 absolute w-full">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#about" class="text-white hover:text-tea-green transition-colors font-medium py-2">项目简介</a>
+                <a href="#features" class="text-white hover:text-tea-green transition-colors font-medium py-2">核心特色</a>
+                <a href="#experience" class="text-white hover:text-tea-green transition-colors font-medium py-2">深度体验</a>
+                <a href="#creative" class="text-white hover:text-tea-green transition-colors font-medium py-2">文创开发</a>
+                <a href="#benefits" class="text-white hover:text-tea-green transition-colors font-medium py-2">经济价值</a>
+                <a href="#contact" class="bg-white text-tea-dark px-6 py-2 rounded-full hover:bg-opacity-90 transition-all text-center font-medium">预约体验</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section h-screen flex items-center justify-center text-white" style="background-image: url('https://p11-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1508098188920750080~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794750&x-signature=yJRSzDO1ceaTUhdEUuWe5vcRMV8%3D');">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="container mx-auto px-4 z-10 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-4xl md:text-6xl font-serif font-bold mb-4 text-shadow">青城山·茶宿共生</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-shadow">生活美学聚落 · 从茶园到客房的无缝衔接</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#about" class="bg-tea-dark text-white px-8 py-3 rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105 font-medium">了解项目</a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-tea-dark transition-all transform hover:scale-105 font-medium">立即预约</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">项目简介</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">青城山"茶宿共生，生活美学聚落"项目，致力于打造一个"线下体验、线上延展、全龄覆盖、价值循环"的可持续商业闭环。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300" data-aos="fade-right">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/b959166ed07007bf9f8a0f4deddbc11e~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794750&x-signature=RLNQIoNxTRUKsWnHQKe0aOzK1Sc%3D" alt="青城山茶园" class="w-full h-full object-cover">
+                </div>
+                
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-serif font-bold mb-4 text-tea-dark">项目背景</h3>
+                    <p class="text-gray-700 mb-6">青城山，作为中国道教发源地之一，拥有得天独厚的自然环境和深厚的文化底蕴。项目依托青城山的茶园、民宿、自然风光与乡村经济振兴，打造一个"茶宿共生，青城山生活美学聚落"。</p>
+                    
+                    <h3 class="text-2xl font-serif font-bold mb-4 text-tea-dark">核心思路</h3>
+                    <p class="text-gray-700 mb-6">实现从茶园到客房的无缝衔接，打造可深度参与、全感官沉浸的茶文化度假场景，带动当地经济与茶农增收。</p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-tea-green bg-opacity-30 px-4 py-2 rounded-full text-tea-dark font-medium">
+                            <i class="fa fa-leaf mr-2"></i>茶旅融合
+                        </div>
+                        <div class="bg-tea-green bg-opacity-30 px-4 py-2 rounded-full text-tea-dark font-medium">
+                            <i class="fa fa-recycle mr-2"></i>循环经济
+                        </div>
+                        <div class="bg-tea-green bg-opacity-30 px-4 py-2 rounded-full text-tea-dark font-medium">
+                            <i class="fa fa-users mr-2"></i>全龄覆盖
+                        </div>
+                        <div class="bg-tea-green bg-opacity-30 px-4 py-2 rounded-full text-tea-dark font-medium">
+                            <i class="fa fa-line-chart mr-2"></i>价值循环
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">核心特色</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">结合青城山的自然资源与文化底蕴，我们打造了五大核心特色，为游客提供独特的茶文化体验。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-leaf text-2xl text-tea-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">茶宿共生深度体验</h3>
+                    <p class="text-gray-700 text-center">实现从茶园到客房的无缝衔接，打造可深度参与、全感官沉浸的茶文化度假场景。游客可体验采茶、制茶、品茶的全过程，并在茶主题客房中享受宁静的度假时光。</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-recycle text-2xl text-tea-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">资源循环文创开发</h3>
+                    <p class="text-gray-700 text-center">系统化回收青城雪芽茶渣，开发茶渣香薰、茶皂等系列文创产品。同时，设计"茶味陪伴"玩偶、"笔墨生香"文具等趣味文创，满足年轻消费者需求。</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-users text-2xl text-tea-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">不同客群专属产品</h3>
+                    <p class="text-gray-700 text-center">针对家庭亲子、康养银发、企业团建等不同客群，开发专属产品线。如"小小茶农"亲子套餐、"七日养心"静修套餐、"团队凝心"拓展套餐等。</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-line-chart text-2xl text-tea-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">乡村经济带动效益</h3>
+                    <p class="text-gray-700 text-center">项目不仅具备商业可持续性，更将产生显著的社会与生态效益。通过茶旅融合发展，带动当地茶农增收，促进乡村经济振兴。</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-cogs text-2xl text-tea-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">数字化供应链与品牌共建</h3>
+                    <p class="text-gray-700 text-center">开发"青城山茶农直选"小程序，引入区块链溯源技术，实现从茶园到茶杯的全流程透明化。同时，通过认养茶树、短视频上传等方式，增强消费者参与感。</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-cutlery text-2xl text-tea-dark"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">茶主题餐饮体验</h3>
+                    <p class="text-gray-700 text-center">研发"茶全席"套餐，包含茶香鸡、茶叶煎蛋、茶汁豆花等特色菜品。游客可在品尝美食的同时，深入了解茶文化的丰富内涵。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">深度体验</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们设计了标准化、可复制的"一日茶农"深度体验产品线，将游客转化为品牌深度参与者。</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-tea-medium"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-16">
+                    <!-- Morning -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0">
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-tea-dark">清晨采茶</h3>
+                            <p class="text-gray-700 mb-4">上午7:00-9:00，游客在专业茶农带领下，使用统一提供的茶篓与头巾，进入项目专属的标准化示范茶园，学习"一芽一叶"的采摘标准，亲手采摘指定面积的鲜叶。</p>
+                            <p class="text-gray-700">每位游客平均可采摘约200克鲜叶，体验茶农的辛勤与乐趣。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-tea-dark rounded-full flex items-center justify-center z-10 my-4 md:my-0">
+                            <i class="fa fa-sun-o text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/d42fa2b7006d46d2c450e72b3ab717e5~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794750&x-signature=9C2BJL9CIvQ7WpasLIm3KA1rrKw%3D" alt="清晨采茶" class="rounded-lg shadow-lg w-full hover-scale transition-transform duration-300">
+                        </div>
+                    </div>
+                    
+                    <!-- Noon -->
+                    <div class="flex flex-col md:flex-row-reverse items-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="md:w-1/2 md:pl-12 md:text-left mb-8 md:mb-0">
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-tea-dark">上午炒制</h3>
+                            <p class="text-gray-700 mb-4">上午9:30-11:30，在透明的现代化炒茶工坊内，由非遗制茶师傅指导，游客使用专用电炒锅（控温安全）对自采鲜叶进行杀青、揉捻、干燥。</p>
+                            <p class="text-gray-700">工坊设有实时监控与数据屏，展示锅内温度、湿度等关键工艺参数，提升体验的科技感与专业性。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-tea-dark rounded-full flex items-center justify-center z-10 my-4 md:my-0">
+                            <i class="fa fa-fire text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pr-12">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/pgc-image/RAxTiMA5tzdCkr~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794766&x-signature=zNYOahDj8mpHYd5%2BaUW0c3zhaB0%3D" alt="上午炒制" class="rounded-lg shadow-lg w-full hover-scale transition-transform duration-300">
+                        </div>
+                    </div>
+                    
+                    <!-- Afternoon -->
+                    <div class="flex flex-col md:flex-row items-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0">
+                            <h3 class="text-2xl font-serif font-bold mb-4 text-tea-dark">下午品鉴与封装</h3>
+                            <p class="text-gray-700 mb-4">下午2:00-4:00，在茶艺师的指导下，游客学习青城雪芽的标准冲泡技艺，品鉴自己亲手制作的茶叶，并与标准化产品进行风味对比。</p>
+                            <p class="text-gray-700">最后，将自制茶叶（约可得成品茶5克）装入定制包装罐，贴上带有自己姓名、采摘日期与专属二维码的标签，作为独一无二的纪念品。</p>
+                        </div>
+                        <div class="md:w-12 md:h-12 bg-tea-dark rounded-full flex items-center justify-center z-10 my-4 md:my-0">
+                            <i class="fa fa-coffee text-white text-xl"></i>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/a79c700e3da34ceae0bb9786b75418d5~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794766&x-signature=8L6LgEl8KiHSeNf%2FgmPkdgwuN4I%3D" alt="下午品鉴与封装" class="rounded-lg shadow-lg w-full hover-scale transition-transform duration-300">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Experiences -->
+            <div class="mt-20" data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">配套衍生体验模块</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Tea Ceremony -->
+                    <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300">
+                        <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-leaf text-white"></i>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶艺表演与教学</h4>
+                        <p class="text-gray-700">每日固定时段在茶田中央的玻璃茶亭举行小型茶艺表演，并开设30分钟速成茶艺课，教授基础的玻璃杯与盖碗冲泡法。</p>
+                    </div>
+                    
+                    <!-- Tea Cuisine -->
+                    <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300">
+                        <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-cutlery text-white"></i>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶主题餐饮</h4>
+                        <p class="text-gray-700">研发"茶全席"套餐，包含茶香鸡（以茶叶烟熏）、茶叶煎蛋、茶汁豆花等特色菜品，预计餐饮收入可占民宿总收入的25%-30%。</p>
+                    </div>
+                    
+                    <!-- Tea SPA -->
+                    <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300">
+                        <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-spa text-white"></i>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶萃SPA</h4>
+                        <p class="text-gray-700">以茶籽油、茶花精油为基底，搭配热石按摩，舒缓身心，让游客在自然环境中享受放松的时光。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Themed Activities -->
+            <div class="mt-16" data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">主题活动策划</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Tea Culture Festival -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/dbbc7f737cf14c858068f48665f234f8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794766&x-signature=MfZ9BJ7EQtryxRCGHd1LV2izEcU%3D" alt="茶文化节" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶文化节</h4>
+                            <p class="text-gray-700">每年举办青城山茶文化节，邀请茶农、茶艺师、茶文化爱好者等参与，开展茶艺表演、茶叶品鉴、茶文化论坛等活动，吸引游客前来体验茶文化的魅力。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Taoist Culture Week -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/8a9b7cc5b90f1adf5653014946604b31~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794750&x-signature=RsYGmKobjio%2FYVaYC0kaNUiotrM%3D" alt="道家文化周" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">道家文化周</h4>
+                            <p class="text-gray-700">定期举办道家文化周活动，通过道家文化展览、讲座、养生体验、道教音乐演出等形式，弘扬道家文化，为游客提供丰富的文化体验。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Parent-Child Nature Class -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/8b9ab5888d7943d3af4bc270559ce5d5~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794766&x-signature=a%2B177SgNlaMPigsv6WDc7GOD40g%3D" alt="亲子自然课堂" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">亲子自然课堂</h4>
+                            <p class="text-gray-700">针对亲子家庭，推出自然课堂活动，如自然观察、生态科普、手工制作等，让孩子们在游玩中学习自然知识，培养环保意识。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Products Section -->
+    <section id="creative" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">文创开发</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们致力于对高端茶叶生产过程中产生的副产品进行系统性、高价值转化，开发独具特色的文创产品。</p>
+            </div>
+            
+            <!-- Tea Residue Recycling -->
+            <div class="mb-20" data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">茶渣循环利用</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/9772095b03f14cbcbb96ef432f8cb376~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=2026022809385607ACD0FE733B0B8CBB4C&rrcfp=f06b921b&x-expires=1774834783&x-signature=wpzLR3lvxqRd5239pDEmbk5YHjo%3D" alt="茶渣文创产品" class="rounded-lg shadow-lg w-full hover-scale transition-transform duration-300">
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-serif font-bold mb-4 text-tea-dark">可行性分析</h4>
+                        <p class="text-gray-700 mb-6">青城雪芽核心产区，年产高端干茶约10,000公斤。初步估算，精制过程中产生的茶渣约占原料的3%-5%，即年可获得茶渣约300-500公斤。这些茶渣目前处理成本（运输、填埋）约为500元/吨。将其作为免费原料进行开发，可直接节约处理成本并创造新价值。</p>
+                        
+                        <h4 class="text-xl font-serif font-bold mb-4 text-tea-dark">产品体系</h4>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow-md">
+                                <h5 class="font-bold text-tea-dark">初代产品(引流款): 茶渣手工皂</h5>
+                                <p class="text-gray-700">与专业日化实验室合作，确定茶渣（需经杀菌、研磨）在皂基中的最佳添加比例（建议10%-15%）开发具有天然茶色素与清香的基础洁面皂。成本预估每块8-10元，定价38-48元，主打"来自青城山的清洁礼物"。</p>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-md">
+                                <h5 class="font-bold text-tea-dark">核心产品(利润款): 茶渣复合香薰</h5>
+                                <p class="text-gray-700">采用低温压榨技术提取茶叶残香，与青城山本地柏木、柑橘精油搭配，开发固体香薰扩香石或无火香薰液。茶渣作为天然吸附与缓释载体。产品成本约25-30元/件，市场定价128-168元，切入中端文创礼品市场。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Creative Products for Young People -->
+            <div data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">趣味文创产品线</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Tea-scented Dolls -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300">
+                        <div class="h-48 bg-tea-green bg-opacity-20 flex items-center justify-center">
+                            <i class="fa fa-pagelines text-6xl text-tea-dark"></i>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶味陪伴玩偶系列</h4>
+                            <p class="text-gray-700">开发以熊猫、青城山灵猴为原型的绒毛玩偶，在其内部置入可更换的、填充了微量青城雪芽茶叶碎末的香包。香包味道可持续1-3个月，用完后可购买替换装。玩偶单品定价168元，替换香包定价20元，形成持续消费。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tea-scented Stationery -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300">
+                        <div class="h-48 bg-tea-green bg-opacity-20 flex items-center justify-center">
+                            <i class="fa fa-book text-6xl text-tea-dark"></i>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">笔墨生香文具系列</h4>
+                            <p class="text-gray-700">与文具品牌联名，开发浸染茶叶萃取液的再生纸笔记本、带有茶叶清香摩擦涂层的铅笔、以茶渣作为部分填料的橡皮等。主打"学习工作时的治愈气息"，定价在29-49元区间，适合作为低门槛的伴手礼。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tea Culture Creative -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover-scale transition-transform duration-300">
+                        <div class="h-48 bg-tea-green bg-opacity-20 flex items-center justify-center">
+                            <i class="fa fa-gift text-6xl text-tea-dark"></i>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶文化文创</h4>
+                            <p class="text-gray-700">设计制作与茶文化相关的文创产品，如茶具、茶包、茶香囊、茶主题明信片、笔记本等，将青城山茶文化与现代设计相结合，让游客将茶文化的美好带回家。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">客群定位</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们针对不同客群特点，开发专属产品线，满足各类游客的需求。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Family Parent-Child -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-8 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-tea-dark rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-child text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">家庭亲子客群</h3>
+                    <div class="text-center mb-4">
+                        <span class="inline-block bg-tea-dark text-white text-sm px-3 py-1 rounded-full">占比预计35%</span>
+                    </div>
+                    <h4 class="font-bold text-tea-dark mb-2 text-center">产品: "小小茶农"亲子套餐</h4>
+                    <p class="text-gray-700">包含儿童版采茶工具、卡通茶艺体验、茶园自然观察手册（识别昆虫、植物）、茶点DIY课程。增设儿童活动区与托管服务，可将家庭客群的停留时间从平均1.5天延长至2.5天，房费收入提升约60%。</p>
+                </div>
+                
+                <!-- Health and Wellness -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-8 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-tea-dark rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">康养银发客群</h3>
+                    <div class="text-center mb-4">
+                        <span class="inline-block bg-tea-dark text-white text-sm px-3 py-1 rounded-full">占比预计25%</span>
+                    </div>
+                    <h4 class="font-bold text-tea-dark mb-2 text-center">产品: "七日养心"静修套餐</h4>
+                    <p class="text-gray-700">包含每日太极/八段锦课程、道家养生讲座、定制药膳食谱、茶疗SPA。与本地三甲医院康养科合作，提供健康监测增值服务。</p>
+                </div>
+                
+                <!-- Corporate Team Building -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-8 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-tea-dark rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fa fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">企业团建与文化研学客群</h3>
+                    <div class="text-center mb-4">
+                        <span class="inline-block bg-tea-dark text-white text-sm px-3 py-1 rounded-full">占比预计20%</span>
+                    </div>
+                    <h4 class="font-bold text-tea-dark mb-2 text-center">产品: "团队凝心"拓展套餐</h4>
+                    <p class="text-gray-700">包含团队采茶竞赛、协作制茶项目、茶文化主题沙龙、山地徒步。与文化机构合作，开设"茶叶品鉴与商务礼仪"等收费课程。</p>
+                </div>
+            </div>
+            
+            <!-- Customer Distribution Chart -->
+            <div class="mt-20" data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">客群分布</h3>
+                
+                <div class="max-w-2xl mx-auto">
+                    <canvas id="customerChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">经济价值</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">本项目不仅具备商业可持续性，更将产生显著的社会与生态效益。</p>
+            </div>
+            
+            <!-- Economic Benefits -->
+            <div class="mb-20" data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">直接经济效益 (运营稳定后年预期)</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-tea-dark mb-2">民宿住宿收入</h4>
+                            <p class="text-gray-700">预计年均入住率65%，平均房价800元，年客房收入约580万元。</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-tea-dark mb-2">体验活动收入</h4>
+                            <p class="text-gray-700">"一日茶农"等付费体验项目，预计年服务1.2万人次，客单价300元，年收入360万元。</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-tea-dark mb-2">餐饮与文创销售</h4>
+                            <p class="text-gray-700">餐饮收入预计200万元，文创产品销售收入预计150万元。</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-bold text-tea-dark mb-2">线上平台收入</h4>
+                            <p class="text-gray-700">电商佣金及自营产品收入预计100万元。</p>
+                        </div>
+                        
+                        <div class="bg-tea-dark p-6 rounded-lg shadow-md text-white">
+                            <h4 class="font-bold mb-2">总计年营收</h4>
+                            <p class="text-xl">约1,390万元</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social and Ecological Benefits -->
+            <div data-aos="fade-up">
+                <h3 class="text-2xl font-serif font-bold mb-8 text-center text-tea-dark">社会与生态效益</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Social Benefits -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300">
+                        <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-handshake-o text-2xl text-tea-dark"></i>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">社会效益</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>创造约50个直接就业岗位，带动周边100+间接就业</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>通过茶旅融合发展，带动当地茶农增收30%以上</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>促进传统茶文化的保护与传承</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>提升乡村公共服务水平，改善人居环境</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Ecological Benefits -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300">
+                        <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-leaf text-2xl text-tea-dark"></i>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">生态效益</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>茶渣回收利用，减少环境污染，实现资源循环</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>推广有机茶种植，减少农药化肥使用</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>民宿采用环保材料与节能设施，降低碳排放</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>通过生态旅游，增强游客环保意识</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Cultural Benefits -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg p-8 hover-scale transition-transform duration-300">
+                        <div class="w-16 h-16 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <i class="fa fa-book text-2xl text-tea-dark"></i>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold mb-4 text-center text-tea-dark">文化效益</h4>
+                        <ul class="text-gray-700 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>传承与弘扬青城山茶文化与道教文化</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>促进城乡文化交流与融合</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>通过文创产品，扩大青城山文化影响力</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-tea-dark mt-1 mr-2"></i>
+                                <span>打造具有地方特色的文化IP</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Supply Chain Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">数字化供应链与品牌共建</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">我们通过数字化手段，实现从茶园到茶杯的全流程透明化，增强消费者参与感。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Logo System -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-picture-o text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">标识系统设计</h4>
+                    <p class="text-gray-700">设计"青城茶旅"标识系统，应用于路牌、茶叶包装、茶具、文创产品，打造统一的品牌形象。</p>
+                </div>
+                
+                <!-- Custom Tea Cake -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-certificate text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">专属茶饼定制</h4>
+                    <p class="text-gray-700">游客在茶园亲手制作茶饼/茶砖，压印专属印章，可作为礼品赠送。客房内放置"茶样品鉴盒"（含3-4种特色茶），喜欢可扫码下单，邮寄到家。</p>
+                </div>
+                
+                <!-- Creative Empowerment -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-lightbulb-o text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">文创赋能</h4>
+                    <p class="text-gray-700">每季度推出当季茶品，搭配茶点、茶具小样（如春茶+茶糕+茶香包）。定制联名款，与艺术家、非遗匠人合作，设计青城山主题包装，提升礼品价值。</p>
+                </div>
+                
+                <!-- Tea Tree Adoption -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-tree text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">认养茶树</h4>
+                    <p class="text-gray-700">游客以年度认养茶树，茶农定期寄送新茶，并发送茶树生长视频，建立长期信任关系。</p>
+                </div>
+                
+                <!-- Short Video Upload -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-video-camera text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">短视频上传</h4>
+                    <p class="text-gray-700">邀请游客录制"我的茶山日记"短视频，优秀作品可获得茶礼奖励。</p>
+                </div>
+                
+                <!-- WeChat Community -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-wechat text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">微信社群运营</h4>
+                    <p class="text-gray-700">以"茶农主理人"个人IP打造社群，定期直播采茶、制茶过程，提供限量手工茶预订。</p>
+                </div>
+                
+                <!-- Mini Program -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="700">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-mobile text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">小程序商城</h4>
+                    <p class="text-gray-700">开发"青城山茶农直选"小程序，茶农入驻需实名认证，页面展示茶园实景、农事记录。</p>
+                </div>
+                
+                <!-- Digital Training -->
+                <div class="bg-tea-green bg-opacity-10 rounded-lg p-6 shadow-md hover-scale transition-transform duration-300" data-aos="fade-up" data-aos-delay="800">
+                    <div class="w-12 h-12 bg-tea-dark rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-graduation-cap text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-2 text-tea-dark">茶农数字化培训</h4>
+                    <p class="text-gray-700">培训茶农拍摄短视频、直播带货，制作"茶园日记"内容，引入区块链溯源技术，扫描二维码可查看茶叶生长、加工全过程。</p>
+                </div>
+            </div>
+            
+            <!-- Public Welfare Program -->
+            <div class="mt-16 bg-tea-dark text-white rounded-lg p-8 shadow-lg" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-6 md:mb-0 md:mr-8">
+                        <h3 class="text-2xl font-serif font-bold mb-4">公益助农计划</h3>
+                        <p class="mb-4">推出"买茶助农"公益套餐，每售出一份茶，捐赠部分利润用于茶园生态维护，邀请游客成为"茶叶推荐官"，推广销售可获得茶礼或住宿优惠。</p>
+                        <button class="bg-white text-tea-dark px-6 py-2 rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105 font-medium">了解更多</button>
+                    </div>
+                    <div class="w-full md:w-1/3">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/0b11d21212403eb68b98436f78322a1e~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787794750&x-signature=B1tBW6gb0%2FKBSWTV9qtXnwEtLyY%3D" alt="公益助农" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-tea-dark">联系我们</h2>
+                <div class="w-24 h-1 bg-tea-medium mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">如果您对我们的项目感兴趣，欢迎随时联系我们，了解更多详情或预约体验。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-lg shadow-lg p-8" data-aos="fade-right">
+                    <h3 class="text-2xl font-serif font-bold mb-6 text-tea-dark">预约体验</h3>
+                    
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tea-medium">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">电话</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tea-medium">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tea-medium">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="experience" class="block text-gray-700 font-medium mb-2">感兴趣的体验</label>
+                            <select id="experience" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tea-medium">
+                                <option value="">请选择</option>
+                                <option value="tea-farmer">一日茶农体验</option>
+                                <option value="tea-ceremony">茶艺表演与教学</option>
+                                <option value="tea-cuisine">茶主题餐饮</option>
+                                <option value="tea-spa">茶萃SPA</option>
+                                <option value="family">亲子套餐</option>
+                                <option value="wellness">康养套餐</option>
+                                <option value="team">团建套餐</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">留言</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-tea-medium"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-tea-dark text-white py-3 rounded-lg hover:bg-opacity-90 transition-all transform hover:scale-105 font-medium">提交预约</button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div data-aos="fade-left">
+                    <!-- Map -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+                        <div class="h-64 bg-gray-200 flex items-center justify-center">
+                            <i class="fa fa-map-marker text-6xl text-tea-dark"></i>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-bold text-tea-dark mb-2">项目地址</h4>
+                            <p class="text-gray-700">四川省成都市都江堰市青城山风景区内</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Details -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-serif font-bold mb-6 text-tea-dark">联系方式</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-phone text-tea-dark"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-tea-dark">电话</h4>
+                                    <p class="text-gray-700">+86 123 4567 8910</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-envelope text-tea-dark"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-tea-dark">邮箱</h4>
+                                    <p class="text-gray-700">info@qingcheng-tea.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-tea-green bg-opacity-30 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-clock-o text-tea-dark"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-tea-dark">开放时间</h4>
+                                    <p class="text-gray-700">周一至周日 8:00-18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="mt-8">
+                            <h4 class="font-bold text-tea-dark mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-tea-dark rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all transform hover:scale-105">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-tea-dark rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all transform hover:scale-105">
+                                    <i class="fa fa-weibo"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-tea-dark rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all transform hover:scale-105">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-tea-dark rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all transform hover:scale-105">
+                                    <i class="fa fa-youtube-play"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-tea-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo and Description -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f4ae15b4dd6d4a8baecca33df5ddf3c1~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=2026022809385607ACD0FE733B0B8CBB4C&rrcfp=f06b921b&x-expires=1774834784&x-signature=MV5lnkjOcNuVe5Vf46mSYL3yc0U%3D" alt="Logo" class="h-10">
+                        <span class="text-white text-xl font-serif font-bold">茶宿共生</span>
+                    </div>
+                    <p class="mb-4">青城山"茶宿共生，生活美学聚落"项目，致力于打造一个"线下体验、线上延展、全龄覆盖、价值循环"的可持续商业闭环。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-tea-green transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-tea-green transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-tea-green transition-colors">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-tea-green transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="hover:text-tea-green transition-colors">项目简介</a></li>
+                        <li><a href="#features" class="hover:text-tea-green transition-colors">核心特色</a></li>
+                        <li><a href="#experience" class="hover:text-tea-green transition-colors">深度体验</a></li>
+                        <li><a href="#creative" class="hover:text-tea-green transition-colors">文创开发</a></li>
+                        <li><a href="#benefits" class="hover:text-tea-green transition-colors">经济价值</a></li>
+                        <li><a href="#contact" class="hover:text-tea-green transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Experiences -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">特色体验</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-tea-green transition-colors">一日茶农体验</a></li>
+                        <li><a href="#" class="hover:text-tea-green transition-colors">茶艺表演与教学</a></li>
+                        <li><a href="#" class="hover:text-tea-green transition-colors">茶主题餐饮</a></li>
+                        <li><a href="#" class="hover:text-tea-green transition-colors">茶萃SPA</a></li>
+                        <li><a href="#" class="hover:text-tea-green transition-colors">茶文化节</a></li>
+                        <li><a href="#" class="hover:text-tea-green transition-colors">道家文化周</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">订阅资讯</h4>
+                    <p class="mb-4">订阅我们的电子报，获取最新活动与优惠信息。</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-lg focus:outline-none flex-1">
+                            <button type="submit" class="bg-tea-green text-tea-dark px-4 py-2 rounded-r-lg hover:bg-opacity-90 transition-all">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-sm">我们尊重您的隐私，不会向第三方分享您的信息。</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-tea-green border-opacity-20 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2025 青城山·茶宿共生. 保留所有权利.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-tea-green transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-tea-green transition-colors">使用条款</a>
+                    <a href="#" class="hover:text-tea-green transition-colors">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-tea-dark text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS Animation Library
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-tea-dark', 'bg-opacity-95', 'shadow-lg');
+                    navbar.classList.remove('bg-transparent');
+                } else {
+                    navbar.classList.remove('bg-tea-dark', 'bg-opacity-95', 'shadow-lg');
+                    navbar.classList.add('bg-transparent');
+                }
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenuButton.innerHTML = '<i class="fa fa-bars"></i>';
+                } else {
+                    mobileMenuButton.innerHTML = '<i class="fa fa-times"></i>';
+                }
+            });
+            
+            // Mobile Menu Links
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.innerHTML = '<i class="fa fa-bars"></i>';
+                });
+            });
+            
+            // Back to Top Button
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Contact Form Submission
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const experience = document.getElementById('experience').value;
+                const message = document.getElementById('message').value;
+                
+                // Validate form
+                if (!name || !phone || !email || !experience) {
+                    alert('请填写所有必填字段');
+                    return;
+                }
+                
+                // Simulate form submission
+                alert('感谢您的预约！我们将尽快与您联系确认详情。');
+                contactForm.reset();
+            });
+            
+            // Customer Distribution Chart
+            const customerCtx = document.getElementById('customerChart').getContext('2d');
+            const customerChart = new Chart(customerCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['家庭亲子客群', '康养银发客群', '企业团建与文化研学客群', '其他客群'],
+                    datasets: [{
+                        data: [35, 25, 20, 20],
+                        backgroundColor: [
+                            '#D4E6DC',
+                            '#97A97C',
+                            '#2C5F2D',
+                            '#97724F'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Inter, sans-serif'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            const revenueChart = new Chart(revenueCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['民宿住宿', '体验活动', '餐饮', '文创销售', '线上平台'],
+                    datasets: [{
+                        label: '年收入（万元）',
+                        data: [580, 360, 200, 150, 100],
+                        backgroundColor: '#97A97C',
+                        borderWidth: 0,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: {
+                                    family: 'Inter, sans-serif'
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    family: 'Inter, sans-serif'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return '年收入: ' + context.raw + '万元';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
